@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RESET — Қызметтер</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      background: #f0f4fa; /* ақшыл фон */
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 28px;
+      background: #0a3d91; /* тёмный көк */
+      color: white;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.15);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 50%; /* дөңгелек */
+      border: 2px solid white;
+    }
+    .logo .title {
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .search-bar {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+    .search-bar input {
+      width: 70%;
+      max-width: 600px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: none;
+      font-size: 15px;
+    }
+    .logout {
+      margin-left: auto;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    /* Layout */
+    .container {
+      max-width: 1300px;
+      margin: 20px auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 20px;
+    }
+
+    /* Сол жақтағы компаниялар */
+    .companies {
+      flex: 1;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .companies h4 {
+      margin-top: 0;
+      color: #0a3d91;
+    }
+    .companies ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .companies li {
+      padding: 6px 0;
+      cursor: pointer;
+      color: #0a3d91;
+      font-weight: 500;
+    }
+    .companies li:hover {
+      text-decoration: underline;
+    }
+
+    /* Ортадағы карточкалар */
+    .grid {
+      flex: 3;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      color: #0a3d91;
+    }
+    .card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <img src="logo.jpg.jpeg" alt="RESET логотип">
+    <div>
+      <div class="title">RESET</div>
+      <div style="font-size:13px;">Техниканы жөндеу орталығы</div>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="search" placeholder="Іздеу... (мысалы: Apple, Lenovo)" onkeyup="applyFilters()">
+  </div>
+
+  <div class="logout">Шығу</div>
+</header>
+
+<main class="container">
+  <!-- Сол жақ: компаниялар -->
+  <div class="companies">
+    <h4>Компаниялар</h4>
+    <ul>
+      <li onclick="filterByCompany('')">Барлығы</li>
+      <li onclick="filterByCompany('apple')">Apple</li>
+      <li onclick="filterByCompany('samsung')">Samsung</li>
+      <li onclick="filterByCompany('xiaomi')">Xiaomi</li>
+      <li onclick="filterByCompany('lenovo')">Lenovo</li>
+      <li onclick="filterByCompany('hp')">HP</li>
+      <li onclick="filterByCompany('lg')">LG</li>
+      <li onclick="filterByCompany('bosch')">Bosch</li>
+      <li onclick="filterByCompany('sony')">Sony</li>
+      <li onclick="filterByCompany('philips')">Philips</li>
+      <!-- Қалағаныңызды қосуға болады -->
+    </ul>
+  </div>
+
+  <!-- Ортада: категория карточкалары -->
+  <div class="grid" id="cards">
+    <div class="card" data-companies="apple samsung xiaomi vivo oppo">
+      <h3>Телефон и гаджеты</h3>
+      <p>Смартфондар мен аксессуарлар.</p>
+    </div>
+    <div class="card" data-companies="apple acer asus lenovo hp">
+      <h3>Компьютеры (Ноутбуки)</h3>
+      <p>Ноутбук және дербес компьютерлер.</p>
+    </div>
+    <div class="card" data-companies="lg samsung bosch indesit beko">
+      <h3>Бытовая техника</h3>
+      <p>Кір жуу машинасы, тоңазытқыш және басқа.</p>
+    </div>
+    <div class="card" data-companies="bosch garmin pioneer">
+      <h3>Автотовары</h3>
+      <p>Автоаксессуарлар, электроника.</p>
+    </div>
+    <div class="card" data-companies="samsung lg sony panasonic philips">
+      <h3>ТВ, Аудио, Видео</h3>
+      <p>Теледидар, акустика, проектор.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+function applyFilters(){
+  let term = document.getElementById("search").value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+  cards.forEach(c=>{
+    let textMatch = c.innerText.toLowerCase().includes(term);
+    if(textMatch){c.style.display="block";} else {c.style.display="none";}
+  });
+}
+function filterByCompany(comp){
+  let cards = document.querySelectorAll(".card");
+  cards.forEach(c=>{
+    if(comp==="" || c.dataset.companies.includes(comp)){
+      c.style.display="block";
+    }else{
+      c.style.display="none";
+    }
+  });
+}
+</script>
+</body>
+</html>

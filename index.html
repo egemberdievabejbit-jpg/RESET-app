@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <title>RESET - Техниканы жөндеу орталығы</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a3d91">
+  <style>
+    :root{
+      --accent: #0b72ff;
+      --accent-2: #00c2a8;
+      --card-bg: rgba(255,255,255,0.95);
+      --muted: #666;
+      --radius: 12px;
+      --glass: rgba(255,255,255,0.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;color:#111;}
+
+    body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Фон */
+  background: url("bg.jpg.jpeg") no-repeat center center fixed;
+  background-size: cover;
+  padding:20px;
+}
+    .container{
+      width:100%;
+      max-width:980px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:32px;
+      align-items:center;
+    }
+
+    /* Сол жақ — ақпарат/брендинг */
+    .hero{
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.80));
+      padding:34px;
+      border-radius:var(--radius);
+      box-shadow: 0 10px 30px rgba(11,72,120,0.08);
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:14px;
+    }
+    .brand img {
+  width: 80px; 
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+    .brand h1{margin:0;font-size:26px;letter-spacing:0.2px;}
+    .brand p{margin:0;color:var(--muted)}
+
+    .hero p.lead{margin-top:6px;color:#333;font-size:16px;line-height:1.5}
+    .features{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:6px;
+    }
+    .feat{
+      background:var(--glass);
+      padding:12px;border-radius:10px;font-size:14px;color:#0b3355;
+      display:flex;gap:10px;align-items:center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+
+    /* Оң жақ — логин формасы */
+    .card{
+      background:var(--card-bg);
+      padding:26px;border-radius:14px;
+      box-shadow: 0 6px 20px rgba(9,30,66,0.08);
+    }
+    .card h2{margin:0 0 12px 0;font-size:20px}
+    .form-group{margin-bottom:12px}
+    .form-group input{
+      width:100%;padding:12px 14px;border-radius:10px;border:1px solid #e6eef9;font-size:14px;
+      outline:none;transition:box-shadow .15s, border-color .15s;
+    }
+    .form-group input:focus{box-shadow:0 6px 20px rgba(11,114,255,0.12);border-color:var(--accent)}
+    .btn{
+      width:100%;padding:12px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;font-weight:600;font-size:15px;cursor:pointer;
+    }
+    .muted{color:var(--muted);font-size:13px;margin-top:10px;text-align:center}
+    a.link{color:var(--accent);text-decoration:none;font-weight:600}
+
+    /* кіші экрандарға бейімдеу */
+    @media (max-width:900px){
+      .container{grid-template-columns:1fr;gap:18px;padding:4px}
+      .brand img{width:56px;height:56px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Брендинг -->
+    <div class="hero">
+      <div class="brand">
+        <img src="logo.jpg.jpeg" alt="RESET логотип">
+        <div>
+          <h1>RESET — Техника жөндеу орталығы</h1>
+          <p>Жылдам. Сапалы. Сенімді.</p>
+        </div>
+      </div>
+
+      <p class="lead">Біз ноутбуктарды, телефондарды, теледидарларды және басқаларды жөндейміз. Тегін диагностика, түпкілікті бағалау және кепілдік.</p>
+
+      <div class="features">
+        <div class="feat">⚡ Жедел жөндеу (1-3 күн)</div>
+        <div class="feat">🛠 Таза бөлме және сертификатталған техниктер</div>
+        <div class="feat">🔒 Құпиялылық және қауіпсіздік</div>
+        <div class="feat">💳 Онлайн төлем және қолма-қол</div>
+      </div>
+    </div>
+
+    <!-- Логин формасы -->
+    <div class="card">
+      <h2>Кіру</h2>
+      <div class="form-group">
+        <input id="username" placeholder="Логин (email немесе телефон)">
+      </div>
+      <div class="form-group">
+        <input id="password" type="password" placeholder="Құпия сөз">
+      </div>
+      <button class="btn" onclick="login()">Кіру</button>
+      <p class="muted">Әлі тіркелмедіңіз бе? <a class="link" href="register.html">Тіркелу</a></p>
+    </div>
+  </div>
+
+  <script>
+    function login(){
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+
+      const savedUser = localStorage.getItem('reset_user');
+      const savedPass = localStorage.getItem('reset_pass');
+
+      if(!savedUser){
+        alert('Әлі тіркелмегенсіз. Қолданушы тіркеңіз.');
+        window.location.href = 'register.html';
+        return;
+      }
+
+      if(user === savedUser && pass === savedPass){
+        // сәтті
+        localStorage.setItem('reset_logged_in', savedUser);
+        alert('Қош келдіңіз, ' + user + '!');
+        window.location.href = 'services.html';
+      } else {
+        alert('Қате логин немесе пароль!');
+      }
+    }
+    if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js")
+    .then(reg => console.log("Service Worker тіркелді:", reg))
+    .catch(err => console.log("Service Worker қате:", err));
+}
+  </script>
+</body>
+</html>
